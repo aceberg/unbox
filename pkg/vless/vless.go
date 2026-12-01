@@ -75,7 +75,6 @@ func Parse(raw string) (*VLESS, error) {
 }
 
 func validEncryption(enc string) bool {
-
 	parts := strings.SplitN(enc, ".", 4)
 	if len(parts) != 4 || parts[0] != "mlkem768x25519plus" {
 		return false
@@ -90,5 +89,26 @@ func validEncryption(enc string) bool {
 		return false
 	}
 
-	return len(key) == 32 || len(key) == 1184
+	if len(key) == 32 {
+		return true
+	}
+
+	if len(key) != 1184 {
+		return false
+	}
+
+	// Validate ML-KEM-768 polynomial encoding.
+	// First 1152 bytes contain 384 pairs of 12-bit coefficients.
+	const q = 3329
+
+	for i := 0; i < 1152; i += 3 {
+		c0 := uint16(key[i]) | (uint16(key[i+1]&0x0f) << 8)
+		c1 := uint16(key[i+1]>>4) | (uint16(key[i+2]) << 4)
+
+		if c0 >= q || c1 >= q {
+			return false
+		}
+	}
+
+	return true
 }

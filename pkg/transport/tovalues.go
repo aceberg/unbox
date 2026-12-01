@@ -29,6 +29,15 @@ func (tr *Transport) ToValues() url.Values {
 			q.Set("host", tr.Head.Host)
 		}
 
+	case "http":
+		q.Set("type", tr.Type)
+		if tr.Path != "" {
+			q.Set("path", tr.Path)
+		}
+		if tr.Host != "" {
+			q.Set("host", tr.Host)
+		}
+
 	case "xhttp":
 		q.Set("type", "xhttp")
 		if tr.Path != "" {

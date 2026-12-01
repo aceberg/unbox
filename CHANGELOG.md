@@ -2,6 +2,11 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## [v1.1.3] - 2026-12-02
+### Added
+- Validate `ML-KEM-768` polynomial encoding
+- Transport type `http`
+
 ## [v1.1.2] - 2026-11-15
 ### Added
 - Simple TCP ping (for `vless`, `vmess`, `trojan`)

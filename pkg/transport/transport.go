@@ -36,7 +36,7 @@ func Get(q url.Values) (Transport, bool) {
 		return res, false
 	}
 
-	allowed := []string{"ws", "quic", "grpc", "httpupgrade", "xhttp", "splithttp"}
+	allowed := []string{"ws", "quic", "grpc", "httpupgrade", "http", "xhttp", "splithttp"}
 	if !slices.Contains(allowed, tp) ||
 		(!share.ParseSettings.LxCompat && (tp == "xhttp" || tp == "splithttp")) {
 		log.Println("ERROR: unsupported transport type", tp)
@@ -63,6 +63,12 @@ func Get(q url.Values) (Transport, bool) {
 		}
 		res.Type = tp
 		res.Head = head
+		res.Path = validateWSPath(q.Get("path"))
+	}
+
+	if tp == "http" {
+		res.Type = tp
+		res.Host = q.Get("host")
 		res.Path = validateWSPath(q.Get("path"))
 	}
 
